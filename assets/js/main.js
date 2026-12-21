@@ -276,9 +276,10 @@ dependencies {
     implementation(base.resolver.lite)` : ''
 ) + `
 }
-
-configurations.compileOnly.configure {
-    exclude(group="org.jspecify", module="jspecify")
+if (System.getProperty("idea.sync.active") == "true") {
+    configurations.compileOnly.configure {
+        exclude(group="org.jspecify", module="jspecify")
+    }
 }
 ` + ($depend.resolver.value() ? `
 buildConfig {

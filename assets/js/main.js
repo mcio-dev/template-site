@@ -306,7 +306,7 @@ tasks {
         configurations.add(project.configurations.runtimeClasspath.get())
         mapOf(
             "top.mrxiaom.pluginbase" to "base",`
-+ ($depend.hikariCP.value() ? `
++ (($depend.hikariCP.value() && !$depend.resolver.value()) ? `
             "com.zaxxer.hikari" to "hikari",` : ''
 ) + ($depend.nbtapi.value() ? `
             "de.tr7zw.changeme.nbtapi" to "nbtapi",` : ''
